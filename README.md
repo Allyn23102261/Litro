@@ -1,56 +1,54 @@
-# Welcome to your Expo app 👋
+# Litro
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+A simple mobile app that shows gas station fuel prices in Cebu, starting with Consolacion and Mandaue. It lists stations from cheapest to most expensive so you can find the best price quickly.
 
-## Get started
+## Features
+- Fuel type tabs: Diesel, Unleaded, Premium
+- Area filter (All, Consolacion, Mandaue, etc.)
+- Stations sorted cheapest first, with a "Cheapest" highlight
+- "Area price" tag when a station's price comes from the brand baseline
+- Station details screen
+- Pull to refresh
 
-1. Install dependencies
+## Tech Stack
+- React Native (Expo, Expo Router)
+- TypeScript
+- Supabase (Postgres)
 
-   ```bash
-   npm install
-   ```
+## OOP Concepts
+All of these are in `src/models/Station.ts`:
+- **Abstraction:** abstract `Station` class with abstract `getPrice()`, `isEstimated()` and `typeLabel`
+- **Encapsulation:** private fields exposed only through getters
+- **Inheritance:** `BrandStation` and `IndependentStation` extend `Station`
+- **Polymorphism:** each subclass overrides `getPrice()` differently
+- **Factory:** `createStation()` picks the right subclass from a database row
 
-2. Start the app
-
-   ```bash
-   npx expo start
-   ```
-
-In the output, you'll find options to open the app in a
-
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
-
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
-
-## Get a fresh project
-
-When you're ready, run:
-
-```bash
-npm run reset-project
+## Project Structure
+```
+src/
+├── app/          # Screens (Home, Station details)
+├── lib/          # Supabase client
+└── models/       # Station classes
 ```
 
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
+## Getting Started
+1. Clone the repo
+   ```
+   git clone https://github.com/Allyn23102261/Litro.git
+   cd Litro
+   ```
+2. Install dependencies
+   ```
+   npm install
+   ```
+3. Add your Supabase URL and anon key in the Supabase client file (`src/lib/`)
+4. Start the app
+   ```
+   npx expo start
+   ```
+5. Scan the QR code with Expo Go on your phone
 
-### Other setup steps
-
-- To set up ESLint for linting, run `npx expo lint`, or follow our guide on ["Using ESLint and Prettier"](https://docs.expo.dev/guides/using-eslint/)
-- If you'd like to set up unit testing, follow our guide on ["Unit Testing with Jest"](https://docs.expo.dev/develop/unit-testing/)
-- Learn more about the TypeScript setup in this template in our guide on ["Using TypeScript"](https://docs.expo.dev/guides/typescript/)
-
-## Learn more
-
-To learn more about developing your project with Expo, look at the following resources:
-
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
-
-## Join the community
-
-Join our community of developers creating universal apps.
-
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+## Database
+Supabase tables used:
+- `stations`: station name, area, address, prices
+- `brand_prices`: baseline prices per brand, used when a station has no price of its own
