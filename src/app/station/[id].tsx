@@ -50,7 +50,7 @@ export default function StationDetails() {
           <View key={f.key} style={styles.row}>
             <Text style={styles.label}>
               {f.label}
-              {station.isEstimated(f.key) ? " (area price)" : ""}
+              {station.isEstimated(f.key) ? " (Est. brand price)" : ""}
             </Text>
             <Text style={styles.price}>{price != null ? `₱${price.toFixed(2)}` : "—"}</Text>
           </View>
