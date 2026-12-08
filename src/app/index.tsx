@@ -126,7 +126,7 @@ export default function Home() {
                   ₱{Number(item.getPrice(fuel)).toFixed(2)}
                   <Text style={styles.unit}> /L</Text>
                 </Text>
-                {item.isEstimated(fuel) && <Text style={styles.estimate}>Area price</Text>}
+                {item.isEstimated(fuel) && <Text style={styles.estimate}>Est. brand price</Text>}
                 {cheapest && <Text style={styles.badge}>Cheapest</Text>}
               </View>
             </TouchableOpacity>
